@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration</title>
+  <style>
+    body {
+      background-color: black;
+      color:white;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background-color:black;
+      padding: 10px;
+    }
+
+    nav a {
+      color:white;
+      text-decoration: none;
+      font-size: 18px;
+      margin-left: 20px;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 90vh;
+    }
+
+    .form-box {
+      background-color: black;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+      width: 300px;
+    }
+
+    .form-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 5px;
+      background-color:rgb(47, 26, 26);
+      color: white;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      padding: 10px;
+      background-color:blue;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+      background-color:blue;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .login-link a {
+      color:blue;
+      text-decoration: none;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="project.html">Home</a>
+  </nav>
+
+  <div class="container">
+    <div class="form-box">
+      <h2>Registration</h2>
+      <form>
+        <label>Username</label>
+        <input type="text" placeholder="Enter username">
+
+        <label>Email Id</label>
+        <input type="email" placeholder="Enter a valid email address">
+
+        <label>Password</label>
+        <input type="password" placeholder="Password">
+
+        <label>Confirm Password</label>
+        <input type="password" placeholder="Confirm Password">
+
+        <input type="submit"  value="Register">
+      </form>
+
+      <div class="login-link">
+        Already User? <a href="Loginproject.html" target="_blank">Login</a>
+      </div>
+    </div>
+  </div>
+  <script>
+  // Wait for the DOM to load
+  document.querySelector("form").addEventListener("submit", function (e) {
+    // Show confirmation dialog
+    const isConfirmed = confirm("Do you want to submit the registration?");
+    // If user cancels, prevent form submission
+    if (!isConfirmed) {
+      e.preventDefault();
+    }
+  });
+</script>
+
+</body>
+</html>

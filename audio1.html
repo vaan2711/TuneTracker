@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Now Playing</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #b3b3b3, #121212);
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .player {
+      text-align: center;
+      background-color:black;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.7);
+      width: 320px;
+    }
+
+    .album-art {
+      width: 100%;
+      border-radius: 15px;
+    }
+
+    .song-info {
+      margin: 20px 0 10px 0;
+    }
+
+    .song-title {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .artist {
+      color: black;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .controls button {
+      background: none;
+      border: none;
+      padding:50px;
+      color:rgb(91, 18, 18);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="player">
+    <img src="project2.jpg" class="album-art" alt="Album Art">
+    </div>
+
+    <!-- Hidden Audio Player -->
+    <audio id="audio" src="Vazhithunaiye.mp3"></audio>
+
+    <div class="controls">
+      <button onclick="skipBackward()">⏮</button>
+      <button onclick="togglePlay()" id="playBtn">▶</button>
+      <button onclick="skipForward()">⏭</button>
+    </div>
+  </div>
+
+  <script>
+    const audio = document.getElementById("audio");
+    const playBtn = document.getElementById("playBtn");
+
+    function togglePlay() {
+      if (audio.paused) {
+        audio.play();
+        playBtn.textContent = "⏸";
+      } else {
+        audio.pause();
+        playBtn.textContent = "▶";
+      }
+    }
+
+    function skipForward() {
+      audio.currentTime += 30;
+    }
+
+    function skipBackward() {
+      audio.currentTime -= 30;
+    }
+  </script>
+
+</body>
+</html>

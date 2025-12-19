@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Spotify Settings</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 30px;
+      background-color: #1e1e1e;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+
+    .section {
+      margin-bottom: 25px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #1db954;
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #333;
+    }
+
+    .setting-label {
+      font-size: 16px;
+    }
+
+    .setting-option {
+      background-color: #2a2a2a;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    .footer-buttons {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 30px;
+    }
+
+    .btn {
+      background-color: #1db954;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+
+    .btn.cancel {
+      background-color: transparent;
+      border: 1px solid #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Settings</h1>
+
+    <div class="section">
+      <div class="section-title">Profile</div>
+      <div class="setting-row">
+        <span class="setting-label">Username</span>
+        <span class="setting-option">name</span>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Email</span>
+        <span class="setting-option">mail ID</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Preferences</div>
+      <div class="setting-row">
+        <span class="setting-label">Dark Mode</span>
+        <span class="setting-option">Enabled</span>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Explicit Content</span>
+        <span class="setting-option">Allowed</span>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Autoplay</span>
+        <span class="setting-option">On</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Language</div>
+      <div class="setting-row">
+        <span class="setting-label">Audio Language</span>
+        <select id="languageSelect">
+        <option>English (US)</option>
+        <option>Hindi</option>
+        <option>Tamil</option>
+        <option>Telugu</option>
+      </select></span>
+      </div>
+    </div>
+
+    <!-- <div class="footer-buttons">
+      <button class="btn cancel">Cancel</button>
+      <a href="project.html" button class="btn" target="_blank">Save Changes</a>
+    </div> -->
+    <div class="footer-buttons">
+  <button class="btn cancel">Cancel</button>
+  <button class="btn" id="saveBtn">Save Changes</button>
+</div>
+
+<script>
+  document.getElementById('saveBtn').addEventListener('click', function () {
+    const confirmSave = confirm("Are you sure you want to save changes?");
+    if (confirmSave) {
+      window.open('project.html', '_blank');
+    }
+  });
+</script>
+  </div>
+</body>
+</html>
